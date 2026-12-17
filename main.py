@@ -202,7 +202,8 @@ def main():
     for i, col in enumerate([RED, GOLD, TEAL]):
         d.ellipse(sc([cx - 112 + i * 26, 508, cx - 94 + i * 26, 526]), fill=col)
 
-    # lettering
+    # Lettering: navy shadow pass first so cream letters stay legible over
+    # the moon and stripes, then the cream pass on top.
     arc_text(d, "NIGHT SHIFT", (cx + 4, cy + 4), 356, 74, NAVY, 17, top=True)
     arc_text(d, "OPERATOR", (cx + 4, cy + 4), 356, 74, NAVY, 17, top=False)
     arc_text(d, "NIGHT SHIFT", (cx, cy), 356, 74, CREAM, 13, top=True)
@@ -210,7 +211,9 @@ def main():
     star(d, 140, 512, 26, ORANGE)
     star(d, 884, 512, 26, ORANGE)
 
+    # Downscale from the 2x canvas: gate wants exactly 1024x1024, <= 1 MiB.
     img = img.resize((1024, 1024), Image.LANCZOS)
+    assert img.size == (1024, 1024)
     os.makedirs("/output", exist_ok=True)
     img.save("/output/entry.png", optimize=True)
 
